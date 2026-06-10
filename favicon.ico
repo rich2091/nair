@@ -1,0 +1,138 @@
+'use client';
+import { useState } from 'react';
+
+const steps = [
+  {
+    title: 'Connect your music',
+    description: 'Sign in and link your Spotify or Last.fm account. TrackWise reads your listening history, favorite artists, and genre preferences — nothing you need to set up manually.',
+    visual: (
+      <div className="flex flex-col gap-3 w-full">
+        {['Spotify', 'Last.fm', 'Apple Music (soon)'].map((s, i) => (
+          <div key={s} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/8">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base"
+              style={{ background: i === 0 ? '#1DB954' : i === 1 ? '#D51007' : '#FC3C44', opacity: i === 2 ? 0.4 : 1 }}>
+              {i === 0 ? '🎵' : i === 1 ? '🎧' : '🍎'}
+            </div>
+            <span className={`text-sm font-medium ${i === 2 ? 'text-[#8892A4]' : 'text-white'}`}>{s}</span>
+            {i < 2 && (
+              <span className="ml-auto text-xs px-2 py-0.5 rounded-full bg-[#00E5FF]/15 text-[#00E5FF]">Connected</span>
+            )}
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    title: 'Tell us your context',
+    description: 'Pick your mood and what you\'re doing. That\'s all. TrackWise handles everything else — from tempo matching to energy calibration, tailored to this exact moment.',
+    visual: (
+      <div className="grid grid-cols-2 gap-2 w-full">
+        {[
+          { icon: '📚', label: 'Studying', active: true },
+          { icon: '🏋️', label: 'Working Out', active: false },
+          { icon: '💻', label: 'Coding', active: false },
+          { icon: '🚗', label: 'Road Trip', active: false },
+          { icon: '🧘', label: 'Meditation', active: false },
+          { icon: '🎮', label: 'Gaming', active: false },
+        ].map(({ icon, label, active }) => (
+          <div
+            key={label}
+            className={`p-3 rounded-xl text-sm font-medium flex items-center gap-2 cursor-pointer border transition-all ${
+              active
+                ? 'border-[#7C3AED] bg-[#7C3AED]/15 text-white'
+                : 'border-white/6 bg-white/3 text-[#8892A4]'
+            }`}
+          >
+            <span>{icon}</span> {label}
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    title: 'Get your perfect playlist',
+    description: 'In seconds, a curated playlist appears — built from your preferences, your activity, and the music\'s actual audio profile. As you listen, TrackWise learns and improves.',
+    visual: (
+      <div className="flex flex-col gap-2 w-full">
+        <div className="p-3 rounded-xl bg-[#7C3AED]/10 border border-[#7C3AED]/30 mb-1">
+          <p className="text-xs text-[#7C3AED] font-semibold uppercase tracking-wider mb-0.5">Now Playing</p>
+          <p className="text-white font-bold">Pre-Exam Concentration Pack</p>
+          <p className="text-[#8892A4] text-xs">18 tracks · 74 min · Low BPM</p>
+        </div>
+        {['Weightless — Marconi Union', 'Experience — Ludovico Einaudi', 'Comptine d\'un autre été'].map((track, i) => (
+          <div key={track} className="flex items-center gap-3 p-2.5 rounded-lg bg-white/4 border border-white/5">
+            <div className="w-7 h-7 rounded-md bg-gradient-to-br from-[#7C3AED] to-[#00E5FF] flex items-center justify-center text-xs font-bold text-white">
+              {i + 1}
+            </div>
+            <p className="text-sm text-white truncate">{track}</p>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+];
+
+export default function HowItWorks() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <section id="how-it-works" className="py-24 px-6" style={{ background: 'rgba(13,24,41,0.4)' }}>
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <p className="section-label mb-4">Workflow</p>
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight">
+            Three steps to{' '}
+            <span className="gradient-text">perfect music</span>
+          </h2>
+        </div>
+
+        {/* Steps */}
+        <div className="grid md:grid-cols-2 gap-10 items-start">
+          {/* Left: step list */}
+          <div className="flex flex-col gap-4">
+            {steps.map((step, i) => (
+              <button
+                key={step.title}
+                className={`text-left p-6 rounded-2xl border transition-all duration-300 ${
+                  active === i
+                    ? 'border-[#7C3AED]/40 bg-[#7C3AED]/8'
+                    : 'border-white/5 bg-white/2 hover:border-white/10'
+                }`}
+                onClick={() => setActive(i)}
+              >
+                <div className="flex items-start gap-4">
+                  <div
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5 transition-all ${
+                      active === i
+                        ? 'bg-[#7C3AED] text-white'
+                        : 'bg-white/8 text-[#8892A4]'
+                    }`}
+                  >
+                    {i + 1}
+                  </div>
+                  <div>
+                    <h3 className={`font-bold mb-2 transition-colors ${active === i ? 'text-white' : 'text-[#8892A4]'}`}>
+                      {step.title}
+                    </h3>
+                    {active === i && (
+                      <p className="text-sm text-[#8892A4] leading-relaxed">{step.description}</p>
+                    )}
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Right: visual */}
+          <div className="p-7 rounded-2xl border border-white/8 bg-[#0D1829]/80 sticky top-24">
+            <p className="text-xs text-[#8892A4] mb-5 uppercase tracking-widest font-semibold">
+              Step {active + 1} Preview
+            </p>
+            {steps[active].visual}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

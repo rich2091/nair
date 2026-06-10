@@ -1,0 +1,34 @@
+# TrackWise 🎵
+
+> Every Track, Tailored.
+
+AI-powered music discovery platform that understands not just what you like, but what you want to hear *right now*.
+
+## Features
+- Mood-based playlist generation
+- Activity-centric smart playlists
+- Personalized discovery engine
+- Collaborative + content-based filtering
+- Audio intelligence (BPM, energy, valence analysis)
+- Emerging artist discovery
+
+## Tech Stack
+- **Frontend**: Next.js 15 + TypeScript
+- **Styling**: Tailwind CSS v4 + custom CSS
+- **Animations**: CSS keyframes + Canvas API
+
+## Deploy on Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=YOUR_REPO_URL)
+
+Or via CLI:
+```bash
+npm i -g vercel
+vercel
+```
+
+## Development
+```bash
+npm install
+npm run dev
+```

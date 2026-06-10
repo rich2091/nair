@@ -1,0 +1,92 @@
+'use client';
+
+const roadmap = [
+  {
+    phase: 'Now',
+    status: 'live',
+    title: 'Core Platform',
+    items: ['Mood-based playlists', 'Activity detection', 'Spotify & Last.fm integration', 'Personalization engine'],
+  },
+  {
+    phase: 'Q2 2025',
+    status: 'building',
+    title: 'Group Intelligence',
+    items: ['Multi-user group playlists', 'Taste reconciliation AI', 'Real-time collaborative sessions', 'Shared mood boards'],
+  },
+  {
+    phase: 'Q3 2025',
+    status: 'planned',
+    title: 'AI Music Assistant',
+    items: ['Natural language playlist requests', 'Conversational mood exploration', 'Voice-based mood detection', 'Wearable integration'],
+  },
+  {
+    phase: 'Q4 2025',
+    status: 'planned',
+    title: 'Multi-Platform',
+    items: ['YouTube Music', 'Apple Music', 'Amazon Music', 'Predictive listening'],
+  },
+];
+
+const statusConfig = {
+  live: { label: 'Live', color: '#34D399', bg: '#34D39920' },
+  building: { label: 'Building', color: '#FBBF24', bg: '#FBBF2420' },
+  planned: { label: 'Planned', color: '#8892A4', bg: '#8892A420' },
+};
+
+export default function Roadmap() {
+  return (
+    <section id="roadmap" className="py-24 px-6" style={{ background: 'rgba(13,24,41,0.4)' }}>
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <p className="section-label mb-4">What&apos;s Coming</p>
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight">
+            The roadmap ahead
+          </h2>
+          <p className="text-[#8892A4] mt-4 max-w-md mx-auto">
+            TrackWise is just getting started. Here&apos;s where we&apos;re taking music intelligence next.
+          </p>
+        </div>
+
+        {/* Roadmap grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {roadmap.map((phase) => {
+            const sc = statusConfig[phase.status as keyof typeof statusConfig];
+            return (
+              <div key={phase.phase} className="feature-card p-6">
+                {/* Status */}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-semibold text-[#8892A4] uppercase tracking-wider">
+                    {phase.phase}
+                  </span>
+                  <span
+                    className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                    style={{ color: sc.color, background: sc.bg }}
+                  >
+                    {sc.label}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h3 className="text-lg font-bold text-white mb-4">{phase.title}</h3>
+
+                {/* Items */}
+                <ul className="flex flex-col gap-2">
+                  {phase.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-[#8892A4]">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1.5"
+                        style={{ background: sc.color }}
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
